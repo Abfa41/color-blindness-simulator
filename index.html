@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Color Blindness Simulator</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="background">
+
+    <div class="blob blob1"></div>
+
+    <div class="blob blob2"></div>
+
+    <div class="blob blob3"></div>
+
+</div>
+
+<header>
+
+    <h1>
+
+        <i class="fa-solid fa-eye"></i>
+
+        Color Blindness Simulator
+
+    </h1>
+
+    <p>
+
+        Upload an image and explore how it appears under different types of color vision deficiencies.
+
+    </p>
+
+</header>
+
+<main class="container">
+
+    <section class="controls">
+
+        <div class="upload-card">
+
+            <div
+                id="dropArea"
+                class="drop-area">
+
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                <h2>
+
+                    Drag &amp; Drop Image
+
+                </h2>
+
+                <p>
+
+                    or click below to browse
+
+                </p>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/*"
+                    hidden>
+
+                <button type="button"
+                    id="browseBtn">
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                    Browse Image
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="options">
+
+            <div class="select-box">
+
+                <label>
+
+                    <i class="fa-solid fa-palette"></i>
+
+                    Simulation Mode
+
+                </label>
+
+                <select id="simulationType">
+
+                    <option value="original">
+                        Original
+                    </option>
+
+                    <option value="protanopia">
+                        Protanopia
+                    </option>
+
+                    <option value="deuteranopia">
+                        Deuteranopia
+                    </option>
+
+                    <option value="tritanopia">
+                        Tritanopia
+                    </option>
+
+                    <option value="achromatopsia">
+                        Achromatopsia
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="buttons">
+
+                <button type="button" id="simulateBtn">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    Simulate
+
+                </button>
+
+                <button type="button" id="downloadBtn">
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Download
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="preview-section">
+
+        <div class="image-card">
+
+            <div class="card-header">
+
+                <i class="fa-solid fa-image"></i>
+
+                Original Image
+
+            </div>
+
+            <canvas id="originalCanvas"></canvas>
+
+        </div>
+
+        <div class="compare-icon">
+
+            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+        </div>
+
+        <div class="image-card">
+
+            <div class="card-header">
+
+                <i class="fa-solid fa-eye-low-vision"></i>
+
+                Simulated Preview
+
+            </div>
+
+            <canvas id="simulatedCanvas"></canvas>
+
+        </div>
+
+    </section>
+
+    <section class="info-cards">
+
+        <div class="info-card">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <h3>About</h3>
+
+            <p>
+
+                This simulator demonstrates how images may appear to people with different types of color vision deficiencies.
+
+            </p>
+
+        </div>
+
+        <div class="info-card">
+
+            <i class="fa-solid fa-universal-access"></i>
+
+            <h3>Accessibility</h3>
+
+            <p>
+
+                Previewing images helps designers build more inclusive and accessible user experiences.
+
+            </p>
+
+        </div>
+
+        <div class="info-card">
+
+            <i class="fa-solid fa-chart-column"></i>
+
+            <h3>Image Details</h3>
+
+            <p id="imageInfo">
+
+                No image uploaded.
+
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
